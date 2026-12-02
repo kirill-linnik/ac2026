@@ -10,5 +10,14 @@ public abstract class Base {
         return Files.readAllLines(Path.of("src", "main", "java", "ac2026", filename));
     }
 
+    protected int[] readInts(String filename) throws IOException {
+        List<String> lines = readLines(filename);
+        int[] result = new int[lines.size()];
+        for (int i = 0; i < lines.size(); i++) {
+            result[i] = Integer.parseInt(lines.get(i));
+        }
+        return result;
+    }
+
     public abstract void solve() throws IOException;
 }
