@@ -25,7 +25,7 @@ public class Day2b extends Base {
             sb.append(longestPathPattern[Character.getNumericValue(c)]);
         }
         program = sb.toString();
-        System.err.println("Sorted program chars: " + program);
+        System.out.println("Sorted program chars: " + program);
 
         String pathPattern = "roygbv"; // and then, once we have it re-arranged, copy-paste from 2a
         String path = pathPattern;
