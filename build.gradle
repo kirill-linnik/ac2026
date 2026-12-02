@@ -1,0 +1,63 @@
+plugins {
+    id 'application'
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += '--enable-preview'
+    options.release = 25
+}
+
+tasks.withType(JavaExec).configureEach {
+    jvmArgs '--enable-preview'
+    standardInput = System.in
+}
+
+application {
+    mainClass = 'ac2026.day01.Day1a'
+    applicationDefaultJvmArgs = ['--enable-preview']
+}
+
+def dayClass = { int day, String part ->
+    String.format(Locale.ROOT, 'ac2026.day%02d.Day%d%s', day, day, part)
+}
+
+def dayTasks = (1..12).collectMany { day ->
+    ['a', 'b'].collect { part ->
+        def name = String.format(Locale.ROOT, 'runDay%02d%s', day, part)
+        tasks.register(name, JavaExec) {
+            group = 'advent-of-code'
+            description = "Run day ${day}, part ${part.toUpperCase(Locale.ROOT)}"
+            classpath = sourceSets.main.runtimeClasspath
+            mainClass = dayClass(day, part)
+        }
+        name
+    }
+}
+
+tasks.register('listDays') {
+    group = 'advent-of-code'
+    description = 'List the available day tasks'
+    doLast {
+        dayTasks.each { println it }
+    }
+}
+
+tasks.register('runDay', JavaExec) {
+    group = 'advent-of-code'
+    description = 'Run a day and part, for example: runDay -Pday=02 -Ppart=b'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass.set(providers.gradleProperty('day').orElse('01').zip(
+        providers.gradleProperty('part').orElse('a')
+    ) { day, part ->
+        if (!(day ==~ /0?[1-9]|1[0-2]/) || !(part in ['a', 'b'])) {
+            throw new GradleException('Use -Pday=01 through 12 and -Ppart=a or b.')
+        }
+        dayClass(day.toInteger(), part)
+    })
+}

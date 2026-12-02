@@ -1,0 +1,16 @@
+package ac2026.day03;
+
+import ac2026.Base;
+
+import java.io.IOException;
+
+public class Day3a extends Base {
+    @Override
+    public void solve() throws IOException {
+        System.out.println("Day 3 Part A - not implemented");
+    }
+
+    public static void main(String[] args) throws IOException {
+        new Day3a().solve();
+    }
+}

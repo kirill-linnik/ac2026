@@ -1,0 +1,12 @@
+.gradle/
+build/
+bin/
+out/
+*.class
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.vscode/
+src/main/java/ac2026/day*/input*.txt
