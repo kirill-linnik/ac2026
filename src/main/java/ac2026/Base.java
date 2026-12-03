@@ -19,5 +19,14 @@ public abstract class Base {
         return result;
     }
 
+    protected char[][] readCharMatrix(String filename) throws IOException {
+        List<String> lines = readLines(filename);
+        char[][] result = new char[lines.size()][];
+        for (int i = 0; i < lines.size(); i++) {
+            result[i] = lines.get(i).toCharArray();
+        }
+        return result;
+    }
+
     public abstract void solve() throws IOException;
 }
