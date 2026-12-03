@@ -26,7 +26,7 @@ public class Day3b extends Base {
                         int y1 = l - bottomGap;
                         int x2 = i + rightGap;
                         int y2 = j - bottomGap;
-                        if ( x1 >= matrix.length || x2 >= matrix[i].length || y1 < 0 || y2 < 0 ) {
+                        if ( x1 >= matrix.length || x2 >= matrix.length || y1 < 0 || y2 < 0 ) {
                             continue;
                         }
                         if ( matrix[x1][y1] != '#' || matrix[x2][y2] != '#' ){ // check the other two corners of the rotated square
