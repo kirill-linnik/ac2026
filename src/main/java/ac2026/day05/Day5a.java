@@ -38,7 +38,7 @@ public class Day5a extends Base {
                     String[] parts = button.split("->");
                     String from = parts[0];
                     String to = parts[1];
-                    result = Integer.parseInt(new String((result + "").getBytes()).replace(from, to));
+                    result = Integer.parseInt((result + "").replace(from, to));
                 } else {
                     result = result * 10 + Integer.parseInt(button);
                 }
