@@ -1,6 +1,7 @@
 package ac2026.day06;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -58,24 +59,30 @@ public class Day6b extends Base {
             }
         }
 
-        /*
-        The light with ID 1 goes at coordinates 47,30.
-The light with ID 2 goes at coordinates 29,59.
-The light with ID 3 goes at coordinates 56,35.
+        int[][] controlPoints = {{47, 30}, {29, 59}, {56, 35}};
+        List<int[]> xTransformation = new ArrayList<>();
+        List<int[]> yTransformation = new ArrayList<>();
+        for (int i = 0; i < controlPoints.length; i++) {
+            int[] controlPoint = controlPoints[i];
+            int[] gridCoordsForControlPoints = getCoords(coords, i + 1);
+            if (gridCoordsForControlPoints != null) {
+                xTransformation.add(new int[]{controlPoint[0], gridCoordsForControlPoints[0]});
+                yTransformation.add(new int[]{controlPoint[1], gridCoordsForControlPoints[1]});
+            }
+        }
 
-Coords of 1: 13, 4
-Coords of 3: 4, 9
-Coords of 2026: 19, 11
+        int xDirection = (xTransformation.get(0)[0] - xTransformation.get(1)[0]) / (xTransformation.get(0)[1] - xTransformation.get(1)[1]);
+        int yDirection = (yTransformation.get(0)[0] - yTransformation.get(1)[0]) / (yTransformation.get(0)[1] - yTransformation.get(1)[1]);
 
-19 -> 41
-13 -> 47
-4  -> 56
+        int xBase = xTransformation.get(0)[0] - xDirection * xTransformation.get(0)[1];
+        int yBase = yTransformation.get(0)[0] - yDirection * yTransformation.get(0)[1];
 
-4  -> 30
-9  -> 35
-11 -> 37 
-
-So, 41,37*/
+        int[] coordsFor2026 = getCoords(coords, 2026);
+        if (coordsFor2026 != null) {
+            int x2026 = xBase + xDirection * coordsFor2026[0];
+            int y2026 = yBase + yDirection * coordsFor2026[1];
+            System.out.println("Coordinates for 2026: " + x2026 + "," + y2026);
+        }
     }
 
     private int[] getCoords(int[][] coords, int value) {
