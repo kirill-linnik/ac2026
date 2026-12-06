@@ -1,13 +1,88 @@
 package ac2026.day06;
 
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
 import ac2026.Base;
 
-import java.io.IOException;
-
 public class Day6a extends Base {
+
     @Override
     public void solve() throws IOException {
-        System.out.println("Day 6 Part A - not implemented");
+        List<String> lines = readLines("day06/6.txt");
+        Map<Integer, Set<Integer>> nodes = new HashMap<>();
+
+        for (String line : lines) {
+            String[] parts = line.split("-");
+            int nodeValue = Integer.parseInt(parts[0]);
+            String[] neighbors = parts[1].split(",");
+
+            if (!nodes.containsKey(nodeValue)) {
+                nodes.put(nodeValue, new HashSet<>());
+            }
+            for (String neighbor : neighbors) {
+                int neighborValue = Integer.parseInt(neighbor);
+                nodes.get(nodeValue).add(neighborValue);
+                if (!nodes.containsKey(neighborValue)) {
+                    nodes.put(neighborValue, new HashSet<>());
+                    nodes.get(neighborValue).add(nodeValue);
+                }
+                nodes.get(neighborValue).add(nodeValue);
+            }
+        }
+
+        int sideSize = (int) Math.sqrt(nodes.size());
+        int[][] coords = new int[sideSize][sideSize];
+
+        Set<Integer> visited = new HashSet<>();
+        Map.Entry<Integer, Set<Integer>> entry = nodes.entrySet().stream().filter(e -> e.getValue().size() == 2).findFirst().orElse(null);
+        coords[0][0] = entry.getKey();
+        visited.add(entry.getKey());
+        Iterator<Integer> neighbors = entry.getValue().iterator();
+        coords[0][1] = neighbors.next();
+        visited.add(coords[0][1]);
+        coords[1][0] = neighbors.next();
+        visited.add(coords[1][0]);
+
+        for (int i = 2; i < sideSize; i++) {
+            for (int x = 0; x <= i; x++) {
+                int y = i - x;
+                Map.Entry<Integer, Set<Integer>> nextEntry = getNextEntry(nodes, coords, visited, x, y);
+                coords[x][y] = nextEntry.getKey();
+                visited.add(coords[x][y]);
+            }
+        }
+
+        System.out.println("Center point: " + coords[sideSize / 2][sideSize / 2]);
+    }
+
+    private Map.Entry<Integer, Set<Integer>> getNextEntry(Map<Integer, Set<Integer>> nodes, int[][] coords, Set<Integer> visited, int x, int y) {
+        if (x == 0) {
+            int neighborInclude = coords[x][y - 1];
+            int neighborExclude = coords[x + 1][y - 2];
+            return nodes.entrySet().stream()
+                    .filter(e -> e.getValue().contains(neighborInclude) && !e.getValue().contains(neighborExclude) && !visited.contains(e.getKey()))
+                    .findFirst()
+                    .orElse(null);
+        } else if (y == 0) {
+            int neighborInclude = coords[x - 1][y];
+            int neighborExclude = coords[x - 1][y + 1];
+            return nodes.entrySet().stream()
+                    .filter(e -> e.getValue().contains(neighborInclude) && !e.getValue().contains(neighborExclude) && !visited.contains(e.getKey()))
+                    .findFirst()
+                    .orElse(null);
+        }
+        int neighborInclude1 = coords[x - 1][y];
+        int neighborInclude2 = coords[x][y - 1];
+        return nodes.entrySet().stream()
+                .filter(e -> e.getValue().contains(neighborInclude1) && e.getValue().contains(neighborInclude2) && !visited.contains(e.getKey()))
+                .findFirst()
+                .orElse(null);
     }
 
     public static void main(String[] args) throws IOException {
