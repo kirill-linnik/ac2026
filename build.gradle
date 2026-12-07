@@ -8,6 +8,15 @@ java {
     }
 }
 
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Z3 Solver - TurnKey version with native libraries
+    implementation 'tools.aqua:z3-turnkey:5.3.3'
+}
+
 tasks.withType(JavaCompile).configureEach {
     options.compilerArgs += '--enable-preview'
     options.release = 25
