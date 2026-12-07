@@ -72,8 +72,8 @@ public class Day7b extends Base {
             }
 
             Model m = s.getModel();
-            System.out.println("Part 1: " + formatPoint(m, point(ctx, points, "SHOVEL")));
-            System.out.println("Part 2: " + formatPoint(m, point(ctx, points, "X")));
+            System.out.println("Part 1: " + formatPoint(m, point(ctx, points, SHOVEL)));
+            System.out.println("Part 2: " + formatPoint(m, point(ctx, points, X)));
         }
     }
 
