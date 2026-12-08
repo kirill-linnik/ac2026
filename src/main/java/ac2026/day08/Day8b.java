@@ -17,10 +17,10 @@ public class Day8b extends Base {
         int seedLength = seed.length();
 
         long nrOfIterations = 0;
-        long lengthAfterIteration = seedLength;
-        while ( lengthAfterIteration < start + length ) {
+        long lengthAfterIterations = seedLength;
+        while ( lengthAfterIterations < start + length ) {
             nrOfIterations++;
-            lengthAfterIteration += nrOfIterations;
+            lengthAfterIterations += nrOfIterations;
         }
 
         int nrOfIterationsToCache = seedLength / 2 + seedLength % 2;
@@ -30,12 +30,12 @@ public class Day8b extends Base {
         }
 
         System.out.println("Number of iterations: " + nrOfIterations);
-        System.out.println("Added length by iterations: " + lengthAfterIteration);
+        System.out.println("Length after iterations: " + lengthAfterIterations);
         System.out.println("Cached chars: " + cachedChars);
 
         for ( int i = 0; i < length; i++) {
             long passwordCharPosition = start + i;
-            long currentLength = lengthAfterIteration;
+            long currentLength = lengthAfterIterations;
             long currentIteration = nrOfIterations;
             while ( passwordCharPosition > cachedChars.length() && currentIteration > nrOfIterationsToCache ) {
                 currentLength -= currentIteration;
